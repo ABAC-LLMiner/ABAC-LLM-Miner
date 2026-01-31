@@ -1,0 +1,37 @@
+
+===============================================================
+ITERATION : 2
+===============================================================
+rule(; type=[{budget schedule}]; {read,write}; projectsLed ] project)
+rule(; type=[{schedule}]; {read}; projects ] project)
+rule(isEmployee [ {True}]; type=[{task}]; {read}; projects ] project)
+rule(isEmployee [ {False}]; type=[{task}]; {read}; projects ] project, proprietary=[{False}])
+rule(; type=[{task}]; {request,setStatus}; tasks] rid)
+
+===============================================================
+ITERATION : 1
+===============================================================
+rule(adminRoles] projectLeader; type=[{budget schedule}]; {read,write}; projectsLed] project)
+rule(isEmployee [ {True}]; type=[{task}]; {read}; projects] project)
+rule(isEmployee [ {False}]; type=[{task}], proprietary=[{False}]; {read}; projects] project)
+rule(; type=[{task}]; {request,setStatus}; tasks] rid)
+rule(isEmployee [ {True}]; type=[{task}]; {setStatus}; projects] project)
+rule(; type=[{schedule}]; {read}; department = department)
+
+===============================================================
+ITERATION : 0
+===============================================================
+rule(adminRoles] projectLeader; type=[{budget}]; write; projectsLed] project)
+rule(adminRoles] projectLeader; type=[{budget}]; read; projectsLed] proj11)
+rule(adminRoles] projectLeader; type=[{budget}]; read; projectsLed] proj12)
+rule(adminRoles] projectLeader; type=[{budget}]; read; projectsLed] proj21)
+rule(adminRoles] projectLeader; type=[{schedule}]; {read,write}; projectsLed] project)
+rule(adminRoles] auditor; type=[{schedule}]; read; department = department)
+rule(adminRoles] planner; type=[{schedule}]; read; department = department)
+rule(adminRoles] accountant; type=[{schedule}]; read; department = department)
+rule(expertise] design; type=[{schedule}]; read; projects] project)
+rule(expertise] coding; type=[{schedule}]; read; projects] project)
+rule(expertise] design; type=[{task}]; {read,request}; projects] project)
+rule(expertise] coding; type=[{task}]; {read,request}; projects] project)
+rule(expertise] design; type=[{task}]; setStatus; tasks] rid)
+rule(expertise] coding; type=[{task}]; setStatus; tasks] rid)

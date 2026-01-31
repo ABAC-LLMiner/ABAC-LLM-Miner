@@ -1,0 +1,30 @@
+
+===============================================================
+ITERATION : 2
+===============================================================
+rule(adminRoles = {accountant}, project in projects; type = "schedule"; actions = {"read"})
+rule(adminRoles = {accountant}; project in projects; type = "schedule"; actions = {"read"})
+rule(adminRoles = {accountant}; project in projects; type = "schedule", actions = {"read"})
+rule(adminRoles = {auditor}; project in projects; type = "schedule", actions = {"read"})
+rule(adminRoles = {planner}; department = dept1 or dept2; type = "schedule", actions = {"read"})
+rule(projectsLed in projectsLed and project = project; type = "budget" or "schedule"; actions = {"write"})
+rule(projectsLed in projectsLed and project = project; type = "budget" or "schedule"; actions = {"read"})
+rule(expertise = {design}; tasks in tasks and expertise = design and proprietary = False; type = "task", actions = {"read", "request", "setStatus"})
+rule(expertise = {coding}; tasks in tasks and expertise = coding and proprietary = False; type = "task", actions = {"read", "request", "setStatus"})
+rule(isEmployee = True and expertise = design; tasks in tasks and expertise = design and proprietary = True; type = "task", actions = {"read", "request", "setStatus"})
+rule(isEmployee = True and expertise = {coding}; tasks in tasks and expertise = coding and proprietary = True; type = "task", actions = {"read", "request", "setStatus"})
+
+===============================================================
+ITERATION : 1
+===============================================================
+
+===============================================================
+ITERATION : 0
+===============================================================
+rule(adminRoles={planner}, department=dept1, projects={proj12}; type={schedule}, project={proj12}, department=dept1; {read}; )
+rule(expertise={coding}, isEmployee=True, department=dept2, projects={proj21}; type={task}, project={proj21}, expertise={coding}, proprietary=True; {setStatus}; )
+rule(adminRoles={manager}, department=dept1; type={budget}, project={proj11}, department=dept1; {write}; )
+rule(expertise={coding}, isEmployee=True, projects={proj21}, department=dept2; type={task}, project={proj21}, expertise={coding}, proprietary=False; {request}; )
+rule(adminRoles={planner}, department=dept2, projects={proj22}; type={schedule}, project={proj22}, department=dept2; {read}; )
+rule(expertise={design}, isEmployee=False, department=dept2, projects={proj22}; type={task}, project={proj22}, expertise={design}, proprietary=False; {read}; )
+rule(adminRoles={auditor}, projects={proj11}, department=dept1; type={schedule}, project={proj11}, department=dept1; {read}; )

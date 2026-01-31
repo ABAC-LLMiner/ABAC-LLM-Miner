@@ -1,0 +1,30 @@
+
+===============================================================
+ITERATION : 2
+===============================================================
+rule(projects ] project; type [ {schedule}; {read}; )
+rule(projectsLed ] project; type [ {budget}; {read, write}; )
+rule(projects ] project, expertise ] expertise; type [ {task}; {read}; )
+rule(projects ] project, expertise ] expertise; type [ {task}; {request}; proprietary = False)
+rule(tasks ] rid; type [ {task}; {setStatus}; )
+
+===============================================================
+ITERATION : 1
+===============================================================
+rule(adminRoles ] planner; type [ {schedule}; {read}; )
+rule(projects ] project; type [ {schedule}; {read}; )
+rule(projectsLed ] project; type [ {schedule}; {write}; )
+rule(projectsLed ] project; type [ {budget}; {read, write}; )
+rule(; type [ {task}; {read, request, setStatus}; projects ] project, expertise ] expertise)
+
+===============================================================
+ITERATION : 0
+===============================================================
+rule(adminRoles ] planner; type [ {schedule}; {read}; projects ] project)
+rule(adminRoles ] accountant; type [ {schedule}; {read}; projects ] project)
+rule(adminRoles ] auditor; type [ {schedule}; {read}; projects ] project)
+rule(; type [ {schedule}; {read}; department = department, projects ] project)
+rule(; type [ {schedule}; {write}; projectsLed ] project, department = department)
+rule(; type [ {budget}; {read, write}; projectsLed ] project, department = department)
+rule(expertise ] design; type [ {task}, expertise ] design; {read, request, setStatus}; projects ] project)
+rule(expertise ] coding; type [ {task}, expertise ] coding; {read, request, setStatus}; projects ] project)

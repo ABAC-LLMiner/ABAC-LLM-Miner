@@ -1,0 +1,42 @@
+#EXPECTED CONFIG FILE
+
+# amount of times for program to runn execution_count
+execution > 1
+
+# Max Api iteration
+iteration > 1
+
+# Cloud API's
+api > gemini2.5-flash:5b
+#api > openai-gpt5
+#api > claude-opus-4-1
+#api > claude-sonnet-4
+
+
+#Local ollama API's
+#api > gpt-oss:120b
+#api > gpt-oss:20b
+#api > deepseek-r1:70b
+#api > llama3.3:70b
+#api > llama3-gradient:70b
+#api > reflection:70b
+#api > gemma3:27b
+#api > phi4-reasoning:14b
+#api > qwen:72b
+#api > qwen3:32b
+
+#Manual Api
+#api > gpt-5
+
+# organization data sets
+#org > organization(gt_acl_file; gt_abac_rules_file; attribute_data_description_file; attribute_data_file)
+
+#org > project-management(ground-truth-policies/project-management-gt-ACL.txt; ground-truth-policies/project-management-abac-rules.txt; dataset/project-management/project-management-attribute-data-description.txt; dataset/project-management/project-management-attribute-data.txt)
+
+#org > university(ground-truth-policies/university-gt-ACL.txt; ground-truth-policies/university-abac-rules.txt; dataset/university/university-attribute-data-description.txt; dataset/university/university-attribute-data.txt)
+
+org > healthcare(ground-truth-policies/healthcare-gt-ACL.txt; ground-truth-policies/healthcare-abac-rules.txt; dataset/healthcare/healthcare-attribute-data-description.txt; dataset/healthcare/healthcare-attribute-data.txt)
+
+#org > workforce(ground-truth-policies/workforce-gt-ACL.txt; ground-truth-policies/workforce-abac-rules.txt; dataset/workforce/workforce-attribute-data-description.txt; dataset/workforce/workforce-attribute-data.txt)
+
+#org > edocument(ground-truth-policies/edocument-gt-ACL.txt; ground-truth-policies/edocument-abac-rules.txt; dataset/edocument/edocument-attribute-data-description.txt; dataset/edocument/edocument-attribute-data.txt)

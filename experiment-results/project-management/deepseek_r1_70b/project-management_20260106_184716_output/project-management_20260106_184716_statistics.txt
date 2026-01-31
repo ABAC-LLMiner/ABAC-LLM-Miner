@@ -1,0 +1,40 @@
+# org : project-management, LLM : deepseek_r1_70b, num_ctx : 131072
+
+iteration : 0,
+  seconds_elapsed : 0:18:37.205534,
+  acl_jacc_val : 0.0500945179584121,
+  gt_acl : 101,
+  llm_acl : 1010,
+  intersection : 53,
+  under_perm : 48,
+  over_perm : 957,
+  syntax_jacc_avg : 0.325,
+  semantic_jacc_avg : 0.050261700763536754,
+  x_syntax_jacc_avg   : 0.303125,
+  x_semantic_jacc_avg : 0.05013085038176838
+
+iteration : 1,
+  seconds_elapsed : 0:15:41.293333,
+  acl_jacc_val : 0.03380102040816327,
+  gt_acl : 101,
+  llm_acl : 1520,
+  intersection : 53,
+  under_perm : 48,
+  over_perm : 1467,
+  syntax_jacc_avg : 0.325,
+  semantic_jacc_avg : 0.050261700763536754
+  x_syntax_jacc_avg   : 0.3053571428571429,
+  x_semantic_jacc_avg : 0.048909045870490185
+
+iteration : 2,
+  seconds_elapsed : 0:17:15.458762,
+  acl_jacc_val : 0.05257936507936508,
+  gt_acl : 101,
+  llm_acl : 960,
+  intersection : 53,
+  under_perm : 48,
+  over_perm : 907,
+  syntax_jacc_avg : 0.125,
+  semantic_jacc_avg : 0.016909703382166755
+  x_syntax_jacc_avg   : 0.13541666666666669,
+  x_semantic_jacc_avg : 0.011196079761258816

@@ -1,0 +1,48 @@
+
+===============================================================
+ITERATION : 2
+===============================================================
+rule( ; role==admin ; {view, modify, complete} ; class==workorder )
+rule( ; role==admin ; {read, complete} ; class==projectManagement )
+rule( ; role==admin ; {markComplete} ; class==stockrefill )
+rule( ; role==admin ; {createAppointment, createOneTimeWorkOrder} ; class==contract )
+rule( ; role==appadmin ; {modify} ; class==workorder )
+rule( ; role==appadmin ; {createAppointment} ; class==contract )
+rule( ; role==tech ; {read, complete} ; class==projectManagement )
+rule( ; role==tech ; {view, complete} ; class==workorder )
+rule( ; role==tech ; {view, complete} ; class==task )
+rule( ; role==hdmgr ; {view} ; class==workorder )
+rule( ; role==hdmgr ; {view, read, complete} ; class==projectManagement )
+rule( ; role==mtmgr ; {createOneTimeWorkOrder} ; class==contract )
+rule( ; role==whmgr ; {markComplete} ; class==stockrefill )
+rule( ; role==whop ; {complete, view} ; class==resourcereq )
+
+===============================================================
+ITERATION : 1
+===============================================================
+rule( ; role==admin ; {view, modify, complete} ; class==workorder )
+rule( ; role==admin ; {read, complete} ; class==projectManagement )
+rule( ; role==admin ; {markComplete} ; class==stockrefill )
+rule( ; role==admin ; {createAppointment, createOneTimeWorkOrder} ; class==contract )
+rule( ; role==appadmin ; {modify} ; class==workorder )
+rule( ; role==appadmin ; {createAppointment} ; class==contract )
+rule( ; role==tech ; {read, complete} ; class==projectManagement )
+rule( ; role==tech ; {view, complete} ; class==workorder )
+rule( ; role==hdmgr ; {view} ; class==workorder )
+rule( ; role==hdmgr ; {view, read, complete} ; class==projectManagement )
+rule( ; role==mtmgr ; {createOneTimeWorkOrder} ; class==contract )
+rule( ; role==whmgr ; {markComplete} ; class==stockrefill )
+rule( ; role==whop ; {complete, view} ; class==resourcereq )
+
+===============================================================
+ITERATION : 0
+===============================================================
+rule( ; role==admin ; {view} ; class==workorder )
+rule( ; role==admin ; {read} ; class==projectManagement )
+rule( ; role==tech ; {read} ; class==projectManagement )
+rule( ; role==whmgr ; {markComplete} ; class==stockrefill )
+rule( ; role==whop ; {complete, view} ; class==resourcereq )
+rule( ; role==appadmin ; {createAppointment} ; class==contract )
+rule( ; role==appadmin ; {modify} ; class==workorder )
+rule( ; role==mtmgr ; {createOneTimeWorkOrder} ; class==contract )
+rule( ; role==hdmgr ; {view} ; class==workorder )

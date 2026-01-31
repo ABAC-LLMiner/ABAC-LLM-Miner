@@ -1,0 +1,49 @@
+
+===============================================================
+ITERATION : 2
+===============================================================
+rule( role=tech ; class=task ; level=task ; {read, write, createNote} )
+rule( role=tech ; class=note ; level=note ; {read, write} )
+rule( role=tech ; class=p,r,w ; level=p,r,w ; {read, write, delete} )
+rule( role=hrd,hrdp ; class=p,r,note ; level=p,r,note ; {delete} )
+rule( role=hrp ; class=p,r ; level=p,r ; {read, write, delete} )
+rule( role=hrp ; class=note ; level=note ; {read} )
+rule( role=hrp ; class=w ; level=w ; {delete} )
+
+===============================================================
+ITERATION : 1
+===============================================================
+rule( role=tech ; class=task ; level=task ; {read, write, createNote} )
+rule( role=tech ; class=note ; level=note ; {read, write} )
+rule( role=tech ; class=p ; level=p ; {read, write, delete} )
+rule( role=tech ; class=r ; level=r ; {read, write, delete} )
+rule( role=tech ; class=w ; level=w ; {read, write, delete} )
+rule( role=hrd ; class=p ; level=p ; {delete} )
+rule( role=hrd ; class=r ; level=r ; {delete} )
+rule( role=hrd ; class=note ; level=note ; {delete} )
+rule( role=hrdp ; class=p ; level=p ; {delete} )
+rule( role=hrdp ; class=r ; level=r ; {delete} )
+rule( role=hrdp ; class=note ; level=note ; {delete} )
+rule( role=hrp ; class=p ; level=p ; {read, write, delete} )
+rule( role=hrp ; class=r ; level=r ; {read, write, delete} )
+rule( role=hrp ; class=note ; level=note ; {read} )
+rule( role=hrp ; class=w ; level=w ; {delete} )
+
+===============================================================
+ITERATION : 0
+===============================================================
+rule( role=tech ; class=task ; level=task ; {read, write, createNote} )
+rule( role=tech ; class=note ; level=note ; {read, write} )
+rule( role=tech ; class=p ; level=p ; {read, write, delete} )
+rule( role=tech ; class=r ; level=r ; {read, write, delete} )
+rule( role=tech ; class=w ; level=w ; {read, write, delete} )
+rule( role=hrd ; class=p ; level=p ; {delete} )
+rule( role=hrd ; class=r ; level=r ; {delete} )
+rule( role=hrd ; class=note ; level=note ; {delete} )
+rule( role=hrdp ; class=p ; level=p ; {delete} )
+rule( role=hrdp ; class=r ; level=r ; {delete} )
+rule( role=hrdp ; class=note ; level=note ; {delete} )
+rule( role=hrp ; class=p ; level=p ; {read, write, delete} )
+rule( role=hrp ; class=r ; level=r ; {read, write, delete} )
+rule( role=hrp ; class=note ; level=note ; {read} )
+rule( role=hrp ; class=w ; level=w ; {delete} )

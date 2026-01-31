@@ -1,0 +1,29 @@
+
+===============================================================
+ITERATION : 2
+===============================================================
+rule(adminRoles={accountant, auditor}; type=schedule; {read})
+rule(projectsLed ] project; type=budget, schedule; {write})
+rule(department ] dept; adminRoles={manager}; type=budget, schedule; {read, write})
+rule(expertise={coding}, projects ] project, isEmployee=True; type=task, proprietary=True; {read})
+rule(expertise={design}, projects ] project, isEmployee=True; type=task, proprietary=True; {read})
+rule(adminRoles={planner}; projects ] project; type=schedule; {read})
+
+===============================================================
+ITERATION : 1
+===============================================================
+rule(adminRoles={planner}; type=schedule; {read}; projects ] project)
+rule(projectsLed ] project; type=budget; {write})
+rule(adminRoles={manager}; department ] dept; type=budget, schedule; {read, write})
+rule(expertise={coding}, isEmployee=True; type=task, proprietary=True; {read}; projects ] project)
+rule(expertise={design}, isEmployee=True; type=task, proprietary=True; {read}; projects ] project)
+rule(adminRoles={auditor, accountant}; type=schedule; {read})
+rule(projectsLed ] project; type=schedule; {write})
+
+===============================================================
+ITERATION : 0
+===============================================================
+rule(adminRoles={planner}; type=schedule; {read}; projects ] project)
+rule(expertise={coding}, isEmployee=True; type=task, proprietary=True; {read}; projects ] project)
+rule(projectsLed ] project; type=budget; {write})
+rule(adminRoles={manager}; department ] dept; type=budget, schedule; {read, write})

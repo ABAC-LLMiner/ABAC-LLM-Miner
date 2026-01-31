@@ -1,0 +1,52 @@
+
+===============================================================
+ITERATION : 2
+===============================================================
+rule(; type=[{budget schedule task}]; {read}; )
+rule(; type=[{task}]; {request}; )
+rule(; type=[{task}]; {setStatus}; )
+rule(projectsLed] project; type=[{budget schedule}]; {write}; )
+
+===============================================================
+ITERATION : 1
+===============================================================
+rule(projectsLed ] project; type=budget, project=project; {read,write}; department = department)
+rule(projectsLed ] project; type=schedule, department = department; {read,write}; department = department)
+rule(adminRoles ] auditor; type=schedule; {read}; )
+rule(projects ] project; type=schedule; {read}; )
+rule(department = department; type=schedule, department = department; {read}; )
+rule(department = department; type=task, department = department; {read}; )
+rule(tasks ] rid; type=task; {read}; )
+rule(; type=task, proprietary = False, project = project; {read}; projects ] project, expertise > expertise)
+rule(; type=task, proprietary = True, project = project; {read}; projects ] project, expertise > expertise, isEmployee = True)
+rule(; type=task, proprietary = False, project = project; {request}; projects ] project, expertise > expertise)
+rule(; type=task, proprietary = True, project = project; {request}; projects ] project, expertise > expertise, isEmployee = True)
+rule(tasks ] rid; type=task; {request}; )
+rule(tasks ] rid; type=task; {setStatus}; )
+rule(projects ] project; type=budget; {read}; )
+rule(projects ] project; type=budget; {write}; projectsLed ] project, department = department)
+
+===============================================================
+ITERATION : 0
+===============================================================
+rule(department [ {dept1 dept2}]; type= budget; {write}; projectsLed ] project, department = department)
+rule(department [ {dept1 dept2}]; type= budget, project [ {proj11 proj21}]; {read}; projectsLed ] project, department = department)
+rule(department [ {dept1 dept2}]; type= schedule; {read}; department = department)
+rule(adminRoles] auditor; type= schedule; {read}; )
+rule(department [ {dept1 dept2}]; type= schedule; {write}; projectsLed ] project, department = department)
+rule(department [ {dept1 dept2}]; type= task; {read}; expertise > expertise)
+rule(department [ {dept1 dept2}]; type= task; {request}; expertise > expertise)
+rule(department [ {dept1 dept2}], expertise ] design, isEmployee ] True, project = proj11; rid] proj11task1propa; {setStatus}; department = department)
+rule(department [ {dept1 dept2}], expertise ] design, isEmployee ] True, project = proj11; rid] proj11task1a; {setStatus}; department = department)
+rule(department [ {dept1 dept2}], expertise ] design, isEmployee ] False, project = proj12; rid] proj12task1propa; {setStatus}; department = department)
+rule(department [ {dept1 dept2}], expertise ] design, isEmployee ] True, project = proj21; rid] proj21task1propa; {setStatus}; department = department)
+rule(department [ {dept1 dept2}], expertise ] design, isEmployee ] False, project = proj22; rid] proj22task1propa; {setStatus}; department = department)
+rule(department [ {dept1 dept2}], expertise ] coding, isEmployee ] True, project = proj11; rid] proj11task2propa; {setStatus}; department = department)
+rule(department [ {dept1 dept2}], expertise ] coding, isEmployee ] False, project = proj12; rid] proj12task2propa; {setStatus}; department = department)
+rule(department [ {dept1 dept2}], expertise ] coding, isEmployee ] True, project = proj21; rid] proj21task2propa; {setStatus}; department = department)
+rule(department [ {dept1 dept2}], expertise ] coding, isEmployee ] False, project = proj22; rid] proj22task2propa; {setStatus}; department = department)
+rule(department [ {dept1 dept2}], expertise ] coding, isEmployee ] True, project = proj21; rid] proj21task2a; {setStatus}; department = department)
+rule(department [ {dept1 dept2}], expertise ] coding, isEmployee ] True, project = proj11; rid] proj11task2a; {setStatus}; department = department)
+rule(department [ {dept1 dept2}]; type= budget, project = proj12; {read}; projectsLed ] project, department = department)
+rule(department [ {dept1 dept2}], expertise ] design, isEmployee ] True, project = proj21; rid] proj21task1a; {setStatus}; department = department)
+rule(department [ {dept1 dept2}], expertise ] coding, isEmployee ] False, project = proj12; rid] proj12task2a; {setStatus}; department = department)
